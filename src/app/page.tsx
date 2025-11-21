@@ -62,7 +62,7 @@ export default function Home() {
         <p className="mt-6 max-w-2xl text-lg text-foreground/80">
           Transform documents, visualize performance, and get instant insights with the power of generative AI. Make smarter decisions, faster.
         </p>
-        <Link href="/dashboard" className="mt-8">
+        <Link href="/register" className="mt-8">
           <Button size="lg" className="group bg-accent text-accent-foreground hover:bg-accent/90 transition-all duration-300 transform hover:scale-105">
             Get Started
             <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
