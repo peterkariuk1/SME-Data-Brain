@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
@@ -54,12 +55,15 @@ const descriptionSchema = z.object({
 const registrationSchema = ownerSchema.merge(businessSchema).merge(descriptionSchema);
 
 type RegistrationFormValues = z.infer<typeof registrationSchema>;
+type FieldName = keyof RegistrationFormValues;
 
-const steps = [
-  { id: 'Step 1', name: 'Owner Information', fields: ['fullName', 'email', 'phoneNumber'] as const },
-  { id: 'Step 2', name: 'Business Details', fields: ['businessName', 'businessType', 'otherBusinessType', 'paybillOrTill'] as const },
-  { id: 'Step 3', name: 'Business Description', fields: ['businessDescriptionText'] as const },
-]
+
+const steps: { id: string; name: string; fields: FieldName[] }[] = [
+    { id: 'Step 1', name: 'Owner Information', fields: ['fullName', 'email', 'phoneNumber'] },
+    { id: 'Step 2', name: 'Business Details', fields: ['businessName', 'businessType', 'otherBusinessType', 'paybillOrTill'] },
+    { id: 'Step 3', name: 'Business Description', fields: ['businessDescriptionText'] },
+];
+
 
 
 export default function RegistrationPage() {
@@ -104,7 +108,6 @@ export default function RegistrationPage() {
      window.location.href = '/dashboard';
   };
   
-  type FieldName = keyof RegistrationFormValues;
 
   const next = async () => {
     const fields = steps[currentStep].fields;
@@ -366,23 +369,17 @@ export default function RegistrationPage() {
                 )}
               </motion.div>
             </AnimatePresence>
-
             <div className="mt-8 pt-5">
                 <div className="flex justify-between">
-                    <Button
-                        type="button"
-                        onClick={prev}
-                        disabled={currentStep === 0}
-                        variant="outline"
-                    >
+                    <Button type="button" onClick={prev} disabled={currentStep === 0} variant="outline">
                         <ChevronLeft className="mr-2 h-4 w-4" /> Previous
                     </Button>
-                    <Button
-                        type="button"
-                        onClick={next}
-                        disabled={isSubmitting}
-                    >
-                        {currentStep === steps.length - 1 ? 'Submit' : 'Next'}
+                    <Button type="button" onClick={next}>
+                        {currentStep === steps.length - 1 ? (
+                            'Submit Registration'
+                        ) : (
+                            'Next'
+                        )}
                         {isSubmitting ? <Loader2 className="ml-2 h-4 w-4 animate-spin" /> : <ChevronRight className="ml-2 h-4 w-4" />}
                     </Button>
                 </div>
