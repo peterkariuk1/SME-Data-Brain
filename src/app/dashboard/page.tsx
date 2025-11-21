@@ -78,8 +78,8 @@ export default function DashboardPage() {
   }, []);
 
   return (
-    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-      <Card className="lg:col-span-2">
+    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <Card className="md:col-span-2 lg:col-span-2">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <CircleDot className="text-primary [text-shadow:0_0_8px_hsl(var(--primary))]" />
@@ -135,7 +135,7 @@ export default function DashboardPage() {
         </CardContent>
       </Card>
 
-      <Card className="lg:col-span-2">
+      <Card className="md:col-span-2 lg:col-span-2">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <PlayCircle className="text-accent [text-shadow:0_0_8px_hsl(var(--accent))]"/>
@@ -153,7 +153,7 @@ export default function DashboardPage() {
         </CardContent>
       </Card>
 
-      <Card className="lg:col-span-2">
+      <Card className="md:col-span-2 lg:col-span-2">
         <CardHeader>
           <CardTitle>Revenue Trends</CardTitle>
           <CardDescription>Last 6 months</CardDescription>
@@ -171,7 +171,7 @@ export default function DashboardPage() {
         </CardContent>
       </Card>
 
-      <Card>
+      <Card className="md:col-span-1">
         <CardHeader>
           <CardTitle>Top Products</CardTitle>
           <CardDescription>By units sold</CardDescription>
@@ -189,7 +189,7 @@ export default function DashboardPage() {
         </CardContent>
       </Card>
 
-      <Card>
+      <Card className="md:col-span-1">
         <CardHeader>
           <CardTitle>Expense Breakdown</CardTitle>
           <CardDescription>Monthly breakdown</CardDescription>
